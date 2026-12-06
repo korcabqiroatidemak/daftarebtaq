@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   
   <title>Pendaftaran E-EBTAQ</title>
   <meta name="description" content="Portal resmi pendaftaran E-EBTAQ secara online.">
@@ -14,27 +14,37 @@
   <link rel="icon" href="https://avatars.githubusercontent.com/u/249202246?s=400&u=bf862e48ac7ce6ae7469457f0318eb6670179179&v=4" />
   
   <style>
-    html, body {
+    * {
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
       width: 100%;
       height: 100%;
-      background-color: #eee;
-      overflow: hidden; /* Mencegah scroll ganda */
+      background-color: #f1f5f9;
+      overflow: hidden;
     }
 
     .iframe-container {
-      width: 100%;
-      height: 100dvh; /* Menggunakan dvh agar pas di mobile browser */
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
       overflow: hidden;
-      background: url('https://cdnjs.cloudflare.com/ajax/libs/galleriffic/2.0.1/css/loader.gif') center center no-repeat; /* Opsional: Indikator loading sebelum iframe muncul */
+      background: #f1f5f9 url('https://cdnjs.cloudflare.com/ajax/libs/galleriffic/2.0.1/css/loader.gif') center center no-repeat;
     }
 
-    iframe {
-      display: block;
+    /* Menggeser iframe ke atas sejauh 32px untuk menyembunyikan banner Google Apps Script */
+    iframe#app {
+      position: absolute;
+      top: -32px;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: calc(100% + 32px);
       border: none;
+      display: block;
       background-color: transparent;
     }
   </style>
@@ -43,8 +53,7 @@
   <div class="iframe-container">
     <iframe
       id="app"
-      src="https://script.google.com/macros/s/AKfycbyMiQAfCiyIUTmxIRF_f4aHMmIpC37xHEuxkU1ySWzCptOSAzsEKqorhtMfA_iG4mFlow/exec".
-      scrolling="yes"
+      src="https://script.google.com/macros/s/AKfycbyMiQAfCiyIUTmxIRF_f4aHMmIpC37xHEuxkU1ySWzCptOSAzsEKqorhtMfA_iG4mFlow/exec"
       allowfullscreen="true"
       webkitallowfullscreen="true"
       mozallowfullscreen="true"
