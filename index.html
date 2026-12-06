@@ -36,30 +36,19 @@
       background: #f1f5f9 url('https://cdnjs.cloudflare.com/ajax/libs/galleriffic/2.0.1/css/loader.gif') center center no-repeat;
     }
 
-    /* Menggeser iframe ke atas sejauh 32px untuk menyembunyikan banner Google Apps Script */
+    /* Sesuaikan angka -24px ini jika masih kurang pas (-20px s/d -28px) */
     iframe#app {
       position: absolute;
-      top: -32px;
+      top: -24px;
       left: 0;
       width: 100%;
-      height: calc(100% + 32px);
+      height: calc(100% + 24px);
       border: none;
       display: block;
       background-color: transparent;
     }
   </style>
 </head>
-<script>
-    window.addEventListener('message', function(event) {
-      if (event.data === 'logout_ebtaq') {
-        var iframe = document.getElementById('app');
-        if (iframe) {
-          // Muat ulang iframe kembali ke halaman awal /exec
-          iframe.src = iframe.src;
-        }
-      }
-    });
-  </script>
 <body>
   <div class="iframe-container">
     <iframe
@@ -71,5 +60,18 @@
       allow="fullscreen; camera; microphone; display-capture; geolocation;">
     </iframe>
   </div>
+
+  <script>
+    const baseExecUrl = "https://script.google.com/macros/s/AKfycbxNFN9icfkUTmUrctEW0GIAEPsiJDNuwyASf4CnpzUX_8IcsqRpRlBVFB3aQerKlxSt6A/exec";
+
+    window.addEventListener('message', function(event) {
+      if (event.data === 'logout_ebtaq') {
+        var iframe = document.getElementById('app');
+        if (iframe) {
+          iframe.src = baseExecUrl + "?t=" + new Date().getTime();
+        }
+      }
+    });
+  </script>
 </body>
 </html>
