@@ -49,11 +49,22 @@
     }
   </style>
 </head>
+<script>
+    window.addEventListener('message', function(event) {
+      if (event.data === 'logout_ebtaq') {
+        var iframe = document.getElementById('app');
+        if (iframe) {
+          // Muat ulang iframe kembali ke halaman awal /exec
+          iframe.src = iframe.src;
+        }
+      }
+    });
+  </script>
 <body>
   <div class="iframe-container">
     <iframe
       id="app"
-      src="https://script.google.com/macros/s/AKfycbyMiQAfCiyIUTmxIRF_f4aHMmIpC37xHEuxkU1ySWzCptOSAzsEKqorhtMfA_iG4mFlow/exec"
+      src="https://script.google.com/macros/s/AKfycbxNFN9icfkUTmUrctEW0GIAEPsiJDNuwyASf4CnpzUX_8IcsqRpRlBVFB3aQerKlxSt6A/exec"
       allowfullscreen="true"
       webkitallowfullscreen="true"
       mozallowfullscreen="true"
